@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🎯 Дима — Герой Математики!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://wallpapercave.com/wp/wp6119818.jpg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .game-box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 300px;
+  }
+  h1 {
+    color: #ffeb3b;
+    margin-bottom: 20px;
+  }
+  #question {
+    font-size: 28px;
+    margin: 20px 0;
+  }
+  input {
+    font-size: 22px;
+    padding: 5px;
+    width: 100px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+  }
+  button {
+    font-size: 20px;
+    padding: 8px 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #45a049;
+  }
+  #feedback {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="game-box">
+  <h1>💪 Дима — Герой Математики!</h1>
+  <div id="question">2 × 2 = ?</div>
+  <input type="number" id="answer" placeholder="Ответ">
+  <br>
+  <button onclick="checkAnswer()">Проверить</button>
+  <div id="feedback"></div>
+</div>
+
+<audio id="win-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0dbcb04c0a.mp3?filename="success-1-6297.mp3"></audio>
+<audio id="lose-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_165f0f6f3d.mp3?filename=error-2-126514.mp3"></audio>
+
+<script>
+let a = 2, b = 2;
+let firstQuestion = true;
+
+const praises = [
+  "Отлично, Дима! Ты супер!",
+  "Молодец! Так держать!",
+  "Ты настоящий чемпион!",
+  "Умница! Продолжай!",
+  "Дима, ты герой Fortnite-математики!"
+];
+
+function newQuestion() {
+  if (firstQuestion) {
+    firstQuestion = false;
+    a = 2; b = 2;
+  } else {
+    a = Math.floor(Math.random() * 9) + 1;
+    b = Math.floor(Math.random() * 9) + 1;
+  }
+  document.getElementById('question').textContent = `${a} × ${b} = ?`;
+  document.getElementById('answer').value = '';
+  document.getElementById('feedback').textContent = '';
+}
+
+function checkAnswer() {
+  let ans = parseInt(document.getElementById('answer').value);
+  if (ans === a * b) {
+    document.getElementById('feedback').textContent = praises[Math.floor(Math.random() * praises.length)];
+    document.getElementById('feedback').style.color = "#00ff00";
+    document.getElementById('win-sound').play();
+  } else {
+    document.getElementById('feedback').textContent = "Попробуй ещё раз!";
+    document.getElementById('feedback').style.color = "#ff4d4d";
+    document.getElementById('lose-sound').play();
+  }
+  setTimeout(newQuestion, 1500);
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
+"
